@@ -1,0 +1,496 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] >>
+endobj
+3 0 obj
+<< /Length 2436 >>
+stream
+BT
+/F1 11 Tf
+50 742 Td
+(Solo Live Streaming App - Recruiter Technical Explanation) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Project Goal) Tj
+0 -14 Td
+(Build a minimal Flutter app where user can register/login, host can start solo live,) Tj
+0 -14 Td
+(viewers can see live rooms list, open a room, and watch host stream. No extra features.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Final Stack) Tj
+0 -14 Td
+(- Flutter \(Android first\)) Tj
+0 -14 Td
+(- State management: Provider) Tj
+0 -14 Td
+(- Clean architecture by feature: auth, rooms, live) Tj
+0 -14 Td
+(- Firebase Auth \(email/password\)) Tj
+0 -14 Td
+(- Firestore \(rooms collection\)) Tj
+0 -14 Td
+(- LiveKit client SDK \(real-time media\)) Tj
+0 -14 Td
+(- Separate token backend: token_server \(Node + Express + Firebase Admin + LiveKit server SDK\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Important Requirement Compliance) Tj
+0 -14 Td
+(- App never creates LiveKit JWT locally.) Tj
+0 -14 Td
+(- App always calls backend endpoint:) Tj
+0 -14 Td
+(  GET /token?uid={uid}&room={roomName}&role=host|viewer) Tj
+0 -14 Td
+(- Backend verifies Firebase ID token and role authorization before issuing LiveKit JWT.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(High-Level Architecture) Tj
+0 -14 Td
+(1\) Presentation layer \(screens + providers\)) Tj
+0 -14 Td
+(2\) Domain layer \(entities + repositories interfaces + use cases\)) Tj
+0 -14 Td
+(3\) Data layer \(Firebase/HTTP/LiveKit implementations\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Core Flutter Structure) Tj
+0 -14 Td
+(- lib/main.dart) Tj
+0 -14 Td
+(- lib/app.dart) Tj
+0 -14 Td
+(- lib/core/config/env.dart) Tj
+0 -14 Td
+(- lib/core/network/api_client.dart) Tj
+0 -14 Td
+(- lib/core/di/service_locator.dart) Tj
+0 -14 Td
+(- lib/features/auth/**) Tj
+0 -14 Td
+(- lib/features/rooms/**) Tj
+0 -14 Td
+(- lib/features/live/**) Tj
+0 -14 Td
+(- lib/features/home/**) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Dependency Injection) Tj
+0 -14 Td
+(Service locator wires concrete implementations once at app start:) Tj
+0 -14 Td
+(- AuthRepositoryImpl \(FirebaseAuth\)) Tj
+0 -14 Td
+(- RoomsRepositoryImpl \(Cloud Firestore\)) Tj
+0 -14 Td
+(- LiveTokenRepositoryImpl \(HTTP to /token\)) Tj
+0 -14 Td
+(Providers receive use cases, not SDK classes directly.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Auth Feature) Tj
+0 -14 Td
+(Files:) Tj
+0 -14 Td
+(- lib/features/auth/presentation/screens/auth_screen.dart) Tj
+0 -14 Td
+(- lib/features/auth/presentation/screens/auth_gate.dart) Tj
+0 -14 Td
+(- lib/features/auth/presentation/providers/auth_provider.dart) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 13 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2381 >>
+stream
+BT
+/F1 11 Tf
+50 742 Td
+(- lib/features/auth/data/repositories/auth_repository_impl.dart) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Behavior:) Tj
+0 -14 Td
+(- Register/login/logout via Firebase Auth email+password.) Tj
+0 -14 Td
+(- AuthGate listens auth stream and routes directly:) Tj
+0 -14 Td
+(  logged in -> HomeScreen, logged out -> AuthScreen.) Tj
+0 -14 Td
+(- Login/register form includes password visibility toggle.) Tj
+0 -14 Td
+(- AuthProvider exposes loading/error states for UI.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Rooms Feature) Tj
+0 -14 Td
+(Files:) Tj
+0 -14 Td
+(- lib/features/rooms/data/repositories/rooms_repository_impl.dart) Tj
+0 -14 Td
+(- lib/features/rooms/presentation/providers/rooms_provider.dart) Tj
+0 -14 Td
+(- lib/features/rooms/presentation/screens/live_rooms_screen.dart) Tj
+0 -14 Td
+(- lib/features/rooms/presentation/screens/go_live_screen.dart) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Firestore Contract \(rooms collection\)) Tj
+0 -14 Td
+(Fields:) Tj
+0 -14 Td
+(- roomId) Tj
+0 -14 Td
+(- hostUid) Tj
+0 -14 Td
+(- hostName) Tj
+0 -14 Td
+(- status \(live|ended\)) Tj
+0 -14 Td
+(- createdAt \(server timestamp\)) Tj
+0 -14 Td
+(- livekitRoomName) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Behavior:) Tj
+0 -14 Td
+(- Start Live creates or reuses one active room for host.) Tj
+0 -14 Td
+(- Live rooms list queries status == live and renders simple list.) Tj
+0 -14 Td
+(- Tapping list item opens watch screen.) Tj
+0 -14 Td
+(- End Live updates status to ended.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Live Feature) Tj
+0 -14 Td
+(Files:) Tj
+0 -14 Td
+(- lib/features/live/data/repositories/live_token_repository_impl.dart) Tj
+0 -14 Td
+(- lib/features/live/presentation/providers/live_session_provider.dart) Tj
+0 -14 Td
+(- lib/features/live/presentation/screens/watch_live_screen.dart) Tj
+0 -14 Td
+(- lib/features/live/presentation/widgets/video_panel.dart) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Behavior:) Tj
+0 -14 Td
+(- Host flow:) Tj
+0 -14 Td
+(  1\) Request camera/mic permissions) Tj
+0 -14 Td
+(  2\) Fetch token from backend \(/token, role=host\)) Tj
+0 -14 Td
+(  3\) Join LiveKit and publish camera+mic) Tj
+0 -14 Td
+(- Viewer flow:) Tj
+0 -14 Td
+(  1\) Fetch token from backend \(/token, role=viewer\)) Tj
+0 -14 Td
+(  2\) Join as subscriber) Tj
+0 -14 Td
+(  3\) Show host video only \(filter by participant identity == room.hostUid\)) Tj
+0 -14 Td
+(- End live:) Tj
+0 -14 Td
+(  host disconnects room and updates Firestore status to ended.) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 13 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1940 >>
+stream
+BT
+/F1 11 Tf
+50 742 Td
+() Tj
+0 -14 Td
+(Backend Token Server) Tj
+0 -14 Td
+(Folder:) Tj
+0 -14 Td
+(- token_server/server.js) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Endpoint:) Tj
+0 -14 Td
+(- GET /token?uid={uid}&room={roomName}&role=host|viewer) Tj
+0 -14 Td
+(- Authorization: Bearer <Firebase ID token>) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Checks:) Tj
+0 -14 Td
+(- Missing/invalid bearer token -> 401) Tj
+0 -14 Td
+(- Invalid query -> 400) Tj
+0 -14 Td
+(- Firebase uid mismatch -> 403) Tj
+0 -14 Td
+(- Room missing or not live -> 404) Tj
+0 -14 Td
+(- Host role requested by non-host -> 403) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(If valid:) Tj
+0 -14 Td
+(- Generates LiveKit JWT using server credentials only) Tj
+0 -14 Td
+(- Returns token + roomName + participantIdentity + role + livekitUrl) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Why This Is Secure) Tj
+0 -14 Td
+(- LiveKit API key/secret never ship inside app binary.) Tj
+0 -14 Td
+(- JWT signing happens only server-side.) Tj
+0 -14 Td
+(- Firebase ID token protects user identity.) Tj
+0 -14 Td
+(- Backend re-validates uid and room permissions every token request.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Firestore Rules) Tj
+0 -14 Td
+(File:) Tj
+0 -14 Td
+(- firestore.rules) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Rules enforce:) Tj
+0 -14 Td
+(- Authenticated reads of rooms.) Tj
+0 -14 Td
+(- Room create only by authenticated hostUid, strict schema.) Tj
+0 -14 Td
+(- Room update only by host and only status transition live -> ended.) Tj
+0 -14 Td
+(- No deletes.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Config and Secrets) Tj
+0 -14 Td
+(Runtime app config:) Tj
+0 -14 Td
+(- local.env.json \(ignored by git\)) Tj
+0 -14 Td
+(  - TOKEN_API_BASE_URL) Tj
+0 -14 Td
+(  - LIVEKIT_URL) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Token server env:) Tj
+0 -14 Td
+(- token_server/.env \(ignored by git\)) Tj
+0 -14 Td
+(  - LIVEKIT_URL) Tj
+0 -14 Td
+(  - LIVEKIT_API_KEY) Tj
+0 -14 Td
+(  - LIVEKIT_API_SECRET) Tj
+0 -14 Td
+(  - FIREBASE_SERVICE_ACCOUNT_JSON or FIREBASE_SERVICE_ACCOUNT_BASE64) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 13 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2437 >>
+stream
+BT
+/F1 11 Tf
+50 742 Td
+(Acceptance Criteria Mapping) Tj
+0 -14 Td
+(1\) User can register/login) Tj
+0 -14 Td
+(- Implemented in auth feature with Firebase Auth.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(2\) Host can start live) Tj
+0 -14 Td
+(- Go Live screen creates/reuses room and joins LiveKit as publisher.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(3\) Room appears in rooms list) Tj
+0 -14 Td
+(- Rooms repository watches rooms where status == live.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(4\) Viewer can open room and watch) Tj
+0 -14 Td
+(- Live rooms list navigates to watch screen; viewer joins as subscriber.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(5\) Host can end live) Tj
+0 -14 Td
+(- End Live disconnects and updates room status to ended.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(6\) No crashes during basic flow) Tj
+0 -14 Td
+(- Provider error handling + defensive disconnect/cleanup used.) Tj
+0 -14 Td
+(- Flutter analyze and tests pass.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Testing Status) Tj
+0 -14 Td
+(- flutter analyze: no issues) Tj
+0 -14 Td
+(- flutter test: all tests pass) Tj
+0 -14 Td
+(Tests included:) Tj
+0 -14 Td
+(- auth_gate_test) Tj
+0 -14 Td
+(- auth_provider_test) Tj
+0 -14 Td
+(- auth_screen_widget_test) Tj
+0 -14 Td
+(- rooms_provider_test) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(APK Build) Tj
+0 -14 Td
+(Release command:) Tj
+0 -14 Td
+(flutter build apk --release --dart-define-from-file=local.env.json) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Output:) Tj
+0 -14 Td
+(build/app/outputs/flutter-apk/app-release.apk) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Interview Talking Points \(Short\)) Tj
+0 -14 Td
+(- Why provider + clean architecture: simple and testable separation.) Tj
+0 -14 Td
+(- Why external token server: strict requirement and security.) Tj
+0 -14 Td
+(- How host/viewer authorization works: backend checks Firestore + uid.) Tj
+0 -14 Td
+(- How one active room per host works: create-or-reuse query.) Tj
+0 -14 Td
+(- Failure handling: provider error states + UI feedback.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Interview Talking Points \(Deep\)) Tj
+0 -14 Td
+(- Design tradeoff: global providers simplify navigation but share session state.) Tj
+0 -14 Td
+(- Security tradeoff: Firebase ID token refresh each session start ensures current auth.) Tj
+0 -14 Td
+(- Scaling path: move token server to paid always-on infra if cold starts unacceptable.) Tj
+0 -14 Td
+(- Production hardening ideas: structured logging, retry strategy, crash analytics,) Tj
+0 -14 Td
+(  stronger Firestore validation, CI pipeline for analyze/tests/build.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 13 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 467 >>
+stream
+BT
+/F1 11 Tf
+50 742 Td
+() Tj
+0 -14 Td
+(Submission Checklist) Tj
+0 -14 Td
+(- Confirm Render /health returns {"ok": true}) Tj
+0 -14 Td
+(- Confirm TOKEN_API_BASE_URL uses base URL only \(no /health suffix\)) Tj
+0 -14 Td
+(- Confirm google-services.json is present locally but not committed) Tj
+0 -14 Td
+(- Build release APK and test on at least 2 physical devices) Tj
+0 -14 Td
+(- Verify full happy path before sharing APK) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(End of Report) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 13 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000141 00000 n 
+0000002629 00000 n 
+0000002756 00000 n 
+0000005189 00000 n 
+0000005316 00000 n 
+0000007308 00000 n 
+0000007435 00000 n 
+0000009924 00000 n 
+0000010052 00000 n 
+0000010571 00000 n 
+0000010700 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+10771
+%%EOF

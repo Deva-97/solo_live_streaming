@@ -47,7 +47,6 @@ app.*.map.json
 # Firebase secrets/config
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
-functions/.env
 local.env.json
 token_server/.env
 token_server/node_modules/

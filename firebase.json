@@ -1,1 +1,16 @@
-{"firestore":{"rules":"firestore.rules"},"functions":[{"source":"functions","codebase":"default","ignore":["node_modules",".git","firebase-debug.log","firebase-debug.*.log","*.local"]}],"flutter":{"platforms":{"android":{"default":{"projectId":"solo-live-streaming","appId":"1:471642442126:android:0f196ea1f22aacff917cdf","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"solo-live-streaming","configurations":{"android":"1:471642442126:android:0f196ea1f22aacff917cdf"}}}}}}
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "solo-live-streaming",
+          "appId": "1:471642442126:android:0f196ea1f22aacff917cdf",
+          "fileOutput": "android/app/google-services.json"
+        }
+      }
+    }
+  }
+}

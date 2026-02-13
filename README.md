@@ -69,25 +69,9 @@ For real device testing, expose local server with tunnel (example ngrok):
 ngrok http 8080
 ```
 
-Use ngrok URL as `TOKEN_API_BASE_URL`.
+Use ngrok URL as `TOKEN_API_BASE_URL` (base URL only, no `/health`).
 
-Alternative (if you upgrade later): deploy Firebase function backend (`functions/`):
-```bash
-npm --prefix functions install
-npm --prefix functions run build
-firebase functions:secrets:set LIVEKIT_API_KEY
-firebase functions:secrets:set LIVEKIT_API_SECRET
-```
-
-Create `functions/.env`:
-```env
-LIVEKIT_URL=wss://<your-livekit-url>
-```
-
-Deploy:
-```bash
-firebase deploy --only functions
-```
+Example: `https://your-service.onrender.com`
 
 4. Runtime env
 
@@ -121,6 +105,6 @@ APK output:
 Keep local only:
 - `android/app/google-services.json`
 - `local.env.json`
-- `functions/.env`
+- `token_server/.env`
 
 These are already in `.gitignore`.

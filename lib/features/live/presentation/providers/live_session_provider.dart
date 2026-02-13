@@ -103,7 +103,7 @@ class LiveSessionProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await disconnect();
+      await disconnect(notify: false);
 
       final LiveToken token = await _fetchLiveTokenUseCase(
         uid: uid,
