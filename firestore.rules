@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{roomId} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly([
+          'roomId',
+          'hostUid',
+          'hostName',
+          'status',
+          'createdAt',
+          'livekitRoomName'
+        ])
+        && request.resource.data.roomId == roomId
+        && request.resource.data.hostUid == request.auth.uid
+        && request.resource.data.hostName is string
+        && request.resource.data.hostName.size() > 0
+        && request.resource.data.status == 'live'
+        && request.resource.data.livekitRoomName is string
+        && request.resource.data.livekitRoomName.size() > 0;
+
+      allow update: if request.auth != null
+        && resource.data.hostUid == request.auth.uid
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(['status'])
+        && resource.data.status == 'live'
+        && request.resource.data.status == 'ended';
+
+      allow delete: if false;
+    }
+  }
+}
